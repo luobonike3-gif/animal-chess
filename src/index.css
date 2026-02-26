@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #1a1a1a;
+  --color-board-bg: #fdfbf7;
+  --color-board-line: #e2dcd5;
+  --color-river: #d0ebff;
+  --color-trap: #fff5f5;
+  --color-den: #fff0f0;
+  --color-accent-red: #e03131;
+  --color-accent-blue: #1971c2;
+}
+
+body {
+  @apply bg-[#fdfbf7] text-[#1a1a1a] font-sans overflow-hidden transition-colors duration-700;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  background-image: 
+    radial-gradient(circle at 1px 1px, var(--color-board-line) 1px, transparent 0);
+  background-size: 100% 100%;
+}
+
+.cell-river {
+  background: linear-gradient(135deg, #e7f5ff 0%, #d0ebff 100%);
+  position: relative;
+}
+
+.cell-river::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 5 5 10 10 T 20 10' stroke='%23a5d8ff' fill='transparent' stroke-width='1'/%3E%3C/svg%3E");
+  opacity: 0.3;
+  animation: wave 3s linear infinite;
+}
+
+@keyframes wave {
+  from { background-position: 0 0; }
+  to { background-position: 20px 0; }
+}
